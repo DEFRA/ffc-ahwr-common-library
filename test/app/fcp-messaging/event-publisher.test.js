@@ -37,7 +37,7 @@ describe("createEventPublisher", () => {
       expect(validateEvent).toHaveBeenCalledWith(mockMessage, mockLogger);
       expect(mockClient.sendMessage).toHaveBeenCalledWith(
         mockMessage,
-        mockAddress
+        mockAddress,
       );
     });
 
@@ -69,7 +69,7 @@ describe("createEventPublisher", () => {
       expect(createEventMessage).toHaveBeenCalledTimes(mockEvents.length);
       expect(mockClient.sendMessages).toHaveBeenCalledWith(
         [{ body: "msg1" }, { body: "msg2" }],
-        mockAddress
+        mockAddress,
       );
     });
 

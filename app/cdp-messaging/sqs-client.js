@@ -24,7 +24,7 @@ export const setupClient = (region, awsEndpointUrl, logger) => {
 export const peekMessages = async (queueUrl, limit, receiveOptions) => {
   if (!sqsClient) {
     throw new Error(
-      "SQS client not setup. Call setupClient() before publishing messages."
+      "SQS client not setup. Call setupClient() before publishing messages.",
     );
   }
 
@@ -64,7 +64,7 @@ export const peekMessages = async (queueUrl, limit, receiveOptions) => {
 const assertClientSetup = () => {
   if (!sqsClient) {
     throw new Error(
-      "SQS client not setup. Call setupClient() before publishing messages."
+      "SQS client not setup. Call setupClient() before publishing messages.",
     );
   }
 };
@@ -80,7 +80,7 @@ export const getDeadLetterSourceQueues = async (queueUrl) => {
   assertClientSetup();
 
   const { queueUrls } = await sqsClient.send(
-    new ListDeadLetterSourceQueuesCommand({ QueueUrl: queueUrl })
+    new ListDeadLetterSourceQueuesCommand({ QueueUrl: queueUrl }),
   );
 
   return queueUrls ?? [];
@@ -115,7 +115,7 @@ export const isDeadLetterQueue = async (queueUrl) => {
 export const applyDlqActions = async (
   queueUrl,
   actionsById,
-  receiveOptions
+  receiveOptions,
 ) => {
   assertClientSetup();
 
@@ -149,7 +149,7 @@ export const applyDlqActions = async (
   }
 
   loggerInstance.info(
-    `Applied DLQ actions: ${handled.size}/${requestedIds.length} handled`
+    `Applied DLQ actions: ${handled.size}/${requestedIds.length} handled`,
   );
 
   return requestedIds.map((id) => ({
@@ -165,7 +165,7 @@ const resolveSingleSourceQueue = async (queueUrl) => {
   const sources = await getDeadLetterSourceQueues(queueUrl);
   if (sources.length !== 1) {
     throw new Error(
-      `Cannot reapply: expected exactly one source queue for ${queueUrl}, found ${sources.length}`
+      `Cannot reapply: expected exactly one source queue for ${queueUrl}, found ${sources.length}`,
     );
   }
   return sources[0];
@@ -181,7 +181,7 @@ const receiveForActions = async (queueUrl, receiveOptions) => {
       AttributeNames: ["All"],
       MessageAttributeNames: ["All"],
       ...receiveOptions,
-    })
+    }),
   );
   return Messages ?? [];
 };
@@ -194,7 +194,7 @@ const applyActionToMessage = async (msg, action, queueUrl, sourceQueueUrl) => {
         QueueUrl: queueUrl,
         ReceiptHandle: msg.ReceiptHandle,
         VisibilityTimeout: 0,
-      })
+      }),
     );
     return;
   }
@@ -205,7 +205,7 @@ const applyActionToMessage = async (msg, action, queueUrl, sourceQueueUrl) => {
         QueueUrl: sourceQueueUrl,
         MessageBody: msg.Body,
         MessageAttributes: msg.MessageAttributes,
-      })
+      }),
     );
   }
 
@@ -213,6 +213,6 @@ const applyActionToMessage = async (msg, action, queueUrl, sourceQueueUrl) => {
     new DeleteMessageCommand({
       QueueUrl: queueUrl,
       ReceiptHandle: msg.ReceiptHandle,
-    })
+    }),
   );
 };

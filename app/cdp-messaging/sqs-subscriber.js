@@ -40,7 +40,7 @@ export class SqsSubscriber {
         await Promise.all(messages.map((m) => this.processMessage(m)));
       } catch (err) {
         this.logger.error(
-          `Error polling SQS queue ${this.queueUrl}: ${err.message}`
+          `Error polling SQS queue ${this.queueUrl}: ${err.message}`,
         );
         await setTimeout(this.timeoutOnPollErrorMs);
       }
@@ -55,13 +55,13 @@ export class SqsSubscriber {
     try {
       const body = JSON.parse(message.Body);
       await withTraceParent(body.traceparent, () =>
-        this.onMessage(body, this.extractMessageAttributes(message))
+        this.onMessage(body, this.extractMessageAttributes(message)),
       );
       await this.deleteMessage(message);
     } catch (error) {
       this.logger.error(
         { error },
-        `Error processing SQS message ${message.MessageId}`
+        `Error processing SQS message ${message.MessageId}`,
       );
     }
   }
@@ -74,7 +74,7 @@ export class SqsSubscriber {
         WaitTimeSeconds: 20,
         AttributeNames: ["All"],
         MessageAttributeNames: ["All"],
-      })
+      }),
     );
 
     return response.Messages || [];
@@ -85,7 +85,7 @@ export class SqsSubscriber {
       new DeleteMessageCommand({
         QueueUrl: this.queueUrl,
         ReceiptHandle: message.ReceiptHandle,
-      })
+      }),
     );
   }
 

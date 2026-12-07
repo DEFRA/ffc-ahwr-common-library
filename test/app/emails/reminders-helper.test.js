@@ -13,7 +13,7 @@ describe("getNextReminderToSend", () => {
     const previousReminderSent = undefined;
 
     expect(() =>
-      getNextReminderToSend(invalidType, previousReminderSent)
+      getNextReminderToSend(invalidType, previousReminderSent),
     ).toThrow("The type provided is not recognised, type:foo");
   });
 });

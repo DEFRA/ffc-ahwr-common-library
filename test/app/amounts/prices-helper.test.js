@@ -48,7 +48,7 @@ describe("getPricesHelper", () => {
       "for type: $payload.type $payload.data.typeOfLivestock should return $amount",
       async ({ payload, amount }) => {
         expect(await getAmount(payload)).toBe(amount);
-      }
+      },
     );
 
     test.each([
@@ -184,7 +184,7 @@ describe("getPricesHelper", () => {
       "for type: $payload.type $payload.data.typeOfLivestock $payload.data.testResults $payload.data.piHunt should return $amount",
       async ({ payload, amount }) => {
         expect(await getAmount(payload)).toBe(amount);
-      }
+      },
     );
   });
 
@@ -226,7 +226,7 @@ describe("getPricesHelper", () => {
       "for type: $payload.type $payload.data.typeOfLivestock should return $amount",
       async ({ payload, amount }) => {
         expect(await getAmount(payload)).toBe(amount);
-      }
+      },
     );
 
     test.each([
@@ -340,7 +340,7 @@ describe("getPricesHelper", () => {
       "for type: $payload.type $payload.data.typeOfLivestock $payload.data.testResults $payload.data.piHunt should return $amount",
       async ({ payload, amount }) => {
         expect(await getAmount(payload)).toBe(amount);
-      }
+      },
     );
   });
 
@@ -354,7 +354,7 @@ describe("getPricesHelper", () => {
     };
 
     expect(() => getAmount(payload)).toThrow(
-      "dateOfVisit must be parsable as a date, value provided: hokum"
+      "dateOfVisit must be parsable as a date, value provided: hokum",
     );
   });
 });

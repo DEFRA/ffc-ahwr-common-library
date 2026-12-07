@@ -35,7 +35,7 @@ beforeEach(async () => {
 describe("constructor", () => {
   it("instantiates with options", () => {
     expect(consumer.queueUrl).toBe(
-      "https://sqs.eu-west-2.amazonaws.com/123456789012/test-queue"
+      "https://sqs.eu-west-2.amazonaws.com/123456789012/test-queue",
     );
     expect(consumer.onMessage).toBe(onMessage);
     expect(consumer.isRunning).toBe(false);
@@ -92,7 +92,7 @@ describe("error on polling", () => {
     // the retry polls only after waiting one timeout period
     expect(timeCaptures).toEqual([0, timeoutSleepMs]);
     expect(mockLogger.error).toHaveBeenCalledWith(
-      "Error polling SQS queue https://sqs.eu-west-2.amazonaws.com/123456789012/test-queue: Test polling error"
+      "Error polling SQS queue https://sqs.eu-west-2.amazonaws.com/123456789012/test-queue: Test polling error",
     );
   });
 });
@@ -154,7 +154,7 @@ describe("message processing", () => {
         Attribute1: "Value1",
         Attribute2: "1",
         Attribute3: new TextEncoder().encode("Value3"),
-      }
+      },
     );
 
     expect(DeleteMessageCommand).toHaveBeenCalledWith({
@@ -193,7 +193,7 @@ describe("message processing", () => {
 
     expect(mockLogger.error).toHaveBeenCalledWith(
       { error: err },
-      "Error processing SQS message msg-1"
+      "Error processing SQS message msg-1",
     );
   });
 });

@@ -23,6 +23,6 @@ export const getNextReminderToSend = (type, previousReminderSent) => {
 
 export const isValidReminderType = (parentAndSubType) => {
   return Object.values(reminders).some((parentType) =>
-    Object.values(parentType).includes(parentAndSubType)
+    Object.values(parentType).includes(parentAndSubType),
   );
 };

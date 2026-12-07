@@ -36,7 +36,7 @@ const createReceiverSubscription = (
     processError,
     receiverOptions = {},
     subscribeOptions = {},
-  }
+  },
 ) => {
   const key = `${topicName}:${subscriptionName}`;
 
@@ -44,7 +44,7 @@ const createReceiverSubscription = (
     const receiver = client.createReceiver(
       topicName,
       subscriptionName,
-      receiverOptions
+      receiverOptions,
     );
 
     const subscription = receiver.subscribe(
@@ -56,7 +56,7 @@ const createReceiverSubscription = (
         autoCompleteMessages: false,
         maxConcurrentCalls: 1,
         ...subscribeOptions,
-      }
+      },
     );
 
     receiverSubscriptions[key] = { receiver, subscription };
@@ -90,7 +90,7 @@ export const createServiceBusClient = ({
 
   const client = new ServiceBusClient(
     `Endpoint=sb://${host}/;SharedAccessKeyName=${username};SharedAccessKey=${password}${emulatorSuffix}`,
-    { webSocketOptions }
+    { webSocketOptions },
   );
 
   const sendMessage = async (message, address) => {
@@ -112,12 +112,12 @@ export const createServiceBusClient = ({
     sessionId,
     count,
     sessionOptions = {},
-    receiverOptions = {}
+    receiverOptions = {},
   ) => {
     const receiver = await client.acceptSession(
       queueName,
       sessionId,
-      sessionOptions
+      sessionOptions,
     );
     const messages = await receiver.receiveMessages(count, {
       maxWaitTimeInMs: 30000,

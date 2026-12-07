@@ -31,7 +31,7 @@ describe("publish", () => {
     PublishCommand.mockImplementation((params) => params);
 
     await expect(publishMessage(message)).rejects.toThrow(
-      "SNS client not setup. Call setupClient() before publishing messages."
+      "SNS client not setup. Call setupClient() before publishing messages.",
     );
 
     expect(PublishCommand).toHaveBeenCalledTimes(0);
@@ -85,7 +85,7 @@ describe("publish", () => {
     await publishMessage(
       message,
       { customAttribute: "customValue" },
-      "specialTopicArn"
+      "specialTopicArn",
     );
 
     expect(PublishCommand).toHaveBeenCalledWith({

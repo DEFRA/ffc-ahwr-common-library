@@ -6,7 +6,7 @@ describe("createMessage", () => {
       { field1: "value1", field2: "value2" },
       "type-value",
       "source-system",
-      { option1: "option1-value" }
+      { option1: "option1-value" },
     );
 
     expect(message).toEqual({
