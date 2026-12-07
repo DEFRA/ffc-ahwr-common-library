@@ -1,3 +1,9 @@
+## 3.11.4
+
+### Patch Changes
+
+- a07ccd8: update ws dependency
+
 ## 3.11.3
 
 ### Patch Changes
