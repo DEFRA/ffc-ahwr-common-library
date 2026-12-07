@@ -41,7 +41,7 @@ describe("peekMessages", () => {
 
   it("throws error if client not setup", async () => {
     await expect(peekMessages("test-queue", 5, {})).rejects.toThrow(
-      "SQS client not setup. Call setupClient() before publishing messages."
+      "SQS client not setup. Call setupClient() before publishing messages.",
     );
   });
 
@@ -163,7 +163,7 @@ describe("getDeadLetterSourceQueues", () => {
     const result = await getDeadLetterSourceQueues("https://host/123/dlq");
 
     expect(sendMock.mock.calls[0][0]).toBeInstanceOf(
-      ListDeadLetterSourceQueuesCommand
+      ListDeadLetterSourceQueuesCommand,
     );
     expect(ListDeadLetterSourceQueuesCommand).toHaveBeenCalledWith({
       QueueUrl: "https://host/123/dlq",
@@ -176,7 +176,7 @@ describe("getDeadLetterSourceQueues", () => {
     setupClient("eu-west-1", "http://localhost:4566", logger);
 
     expect(await getDeadLetterSourceQueues("https://host/123/normal")).toEqual(
-      []
+      [],
     );
   });
 });
@@ -281,20 +281,20 @@ describe("applyDlqActions", () => {
     setupClient("eu-west-1", "http://localhost:4566", logger);
 
     await expect(applyDlqActions(dlqUrl, { 1: "reapply" })).rejects.toThrow(
-      /source queue/i
+      /source queue/i,
     );
     expect(ReceiveMessageCommand).toHaveBeenCalledTimes(0);
   });
 
   it("throws when reapply is ambiguous (more than one source queue)", async () => {
     sendMock.mockResolvedValueOnce(
-      listSources(sourceUrl, "https://host/123/other")
+      listSources(sourceUrl, "https://host/123/other"),
     );
 
     setupClient("eu-west-1", "http://localhost:4566", logger);
 
     await expect(applyDlqActions(dlqUrl, { 1: "reapply" })).rejects.toThrow(
-      /source queue/i
+      /source queue/i,
     );
   });
 

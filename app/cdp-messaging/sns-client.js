@@ -19,11 +19,11 @@ export const setupClient = (region, awsEndpointUrl, logger, publishToTopic) => {
 export const publishMessage = async (
   data,
   messageAttributes = {},
-  topic = defaultTopic
+  topic = defaultTopic,
 ) => {
   if (!clientSetup) {
     throw new Error(
-      "SNS client not setup. Call setupClient() before publishing messages."
+      "SNS client not setup. Call setupClient() before publishing messages.",
     );
   }
   loggerInstance.info(`Publish command ${topic}`);
@@ -32,7 +32,7 @@ export const publishMessage = async (
       TopicArn: topic,
       Message: JSON.stringify(data),
       MessageAttributes: convertMessageAttributes(messageAttributes),
-    })
+    }),
   );
 };
 

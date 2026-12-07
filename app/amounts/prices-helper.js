@@ -11,7 +11,7 @@ const isPostPaymentRateUplift = (dateOfVisit) => {
   const dateOfVisitParsed = new Date(dateOfVisit);
   if (Number.isNaN(dateOfVisitParsed.getTime())) {
     throw new TypeError(
-      `dateOfVisit must be parsable as a date, value provided: ${dateOfVisit}`
+      `dateOfVisit must be parsable as a date, value provided: ${dateOfVisit}`,
     );
   }
   return new Date(dateOfVisit) >= PIGS_AND_PAYMENTS_RELEASE_DATE;
@@ -28,7 +28,7 @@ const getPiHuntValue = (
   piHuntAllAnimals,
   claimType,
   typeOfLivestock,
-  prices
+  prices,
 ) => {
   const optionalPiHuntValue =
     piHunt === "yes" && piHuntAllAnimals === "yes" ? "yesPiHunt" : "noPiHunt";
@@ -46,7 +46,7 @@ const getNonPiHuntValue = (
   reviewTestResults,
   claimType,
   typeOfLivestock,
-  prices
+  prices,
 ) => {
   if (reviewTestResults === basicTestResultStatus.positive) {
     return prices[claimType][typeOfLivestock].value[reviewTestResults];
@@ -71,7 +71,7 @@ const getBeefDairyAmount = (data, claimType, prices) => {
       piHuntAllAnimals,
       claimType,
       typeOfLivestock,
-      prices
+      prices,
     );
   }
 
@@ -79,7 +79,7 @@ const getBeefDairyAmount = (data, claimType, prices) => {
     reviewTestResults,
     claimType,
     typeOfLivestock,
-    prices
+    prices,
   );
 };
 
@@ -93,7 +93,7 @@ export const getAmount = (data) => {
 
   if (
     [TYPE_OF_LIVESTOCK.BEEF, TYPE_OF_LIVESTOCK.DAIRY].includes(
-      typeOfLivestock
+      typeOfLivestock,
     ) &&
     reviewTestResults &&
     type === CLAIM_TYPE.endemics

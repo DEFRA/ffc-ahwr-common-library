@@ -143,7 +143,7 @@ export const RPA_CONTACT_DETAILS = {
 };
 
 export const PI_HUNT_AND_DAIRY_FOLLOW_UP_RELEASE_DATE = new Date(
-  "2025-01-21T00:00:00"
+  "2025-01-21T00:00:00",
 );
 export const PIGS_AND_PAYMENTS_RELEASE_DATE = new Date("2026-01-22T00:00:00");
 

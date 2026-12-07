@@ -55,7 +55,7 @@ describe("createServiceBusClient", () => {
             agent: new HttpsProxyAgent("http://proxy.example.com"),
           },
         },
-      }
+      },
     );
   });
 
@@ -71,7 +71,7 @@ describe("createServiceBusClient", () => {
       "Endpoint=sb://test-host.servicebus.windows.net/;SharedAccessKeyName=user;SharedAccessKey=pass",
       {
         webSocketOptions: undefined,
-      }
+      },
     );
   });
 
@@ -88,7 +88,7 @@ describe("createServiceBusClient", () => {
       "Endpoint=sb://localhost/;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;",
       {
         webSocketOptions: undefined,
-      }
+      },
     );
   });
 
@@ -103,7 +103,7 @@ describe("createServiceBusClient", () => {
       "Endpoint=sb://test-host.servicebus.windows.net/;SharedAccessKeyName=user;SharedAccessKey=pass",
       {
         webSocketOptions: undefined,
-      }
+      },
     );
   });
 
@@ -223,7 +223,7 @@ describe("createServiceBusClient", () => {
       expect(mockClient.createReceiver).toHaveBeenCalledWith(
         "topicA",
         "sub1",
-        {}
+        {},
       );
 
       expect(mockReceiver.subscribe).toHaveBeenCalledWith(
@@ -234,7 +234,7 @@ describe("createServiceBusClient", () => {
         {
           autoCompleteMessages: false,
           maxConcurrentCalls: 1,
-        }
+        },
       );
 
       expect(result).toBe(mockSubscription);
@@ -286,13 +286,13 @@ describe("createServiceBusClient", () => {
         sessionId,
         count,
         { receiveMode: "peekLock" },
-        { maxWaitTimeInMs: 60000 }
+        { maxWaitTimeInMs: 60000 },
       );
 
       expect(mockClient.acceptSession).toHaveBeenCalledWith(
         queueName,
         sessionId,
-        { receiveMode: "peekLock" }
+        { receiveMode: "peekLock" },
       );
       expect(mockReceiver.receiveMessages).toHaveBeenCalledWith(2, {
         maxWaitTimeInMs: 60000,
@@ -312,13 +312,13 @@ describe("createServiceBusClient", () => {
       const result = await client.receiveSessionMessages(
         queueName,
         sessionId,
-        count
+        count,
       );
 
       expect(mockClient.acceptSession).toHaveBeenCalledWith(
         queueName,
         sessionId,
-        {}
+        {},
       );
       expect(mockReceiver.receiveMessages).toHaveBeenCalledWith(2, {
         maxWaitTimeInMs: 30000,
